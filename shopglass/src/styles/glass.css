@@ -1,0 +1,391 @@
+/* ============================================================
+   SHOPGLASS — Glassmorphism Design Tokens & Utilities
+   ============================================================ */
+
+:root {
+  /* ── Core Surface Colors ── */
+  --surface-base: #0D1117;
+  --surface-dim: #090C10;
+  --surface-container-lowest: #0A0E16;
+  --surface-container-low: #131820;
+  --surface-container: #1A1F2B;
+  --surface-container-high: #222836;
+  --surface-container-highest: #2B3241;
+  --surface-bright: #353D4E;
+
+  /* ── Glass Tokens ── */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-bg-hover: rgba(255, 255, 255, 0.08);
+  --glass-bg-active: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-hover: rgba(255, 255, 255, 0.2);
+  --glass-border-focus: rgba(67, 97, 238, 0.5);
+  --glass-blur: 20px;
+  --glass-blur-heavy: 40px;
+  --glass-saturation: 120%;
+
+  /* ── Primary Accent ── */
+  --accent-primary: #4361EE;
+  --accent-primary-dim: #3451D6;
+  --accent-primary-light: #6B83F2;
+  --accent-primary-container: #1A2670;
+  --accent-glow: rgba(67, 97, 238, 0.35);
+  --accent-glow-subtle: rgba(67, 97, 238, 0.08);
+  --accent-glow-strong: rgba(67, 97, 238, 0.5);
+
+  /* ── Secondary (Sale / Promo) ── */
+  --accent-secondary: #F72585;
+  --accent-secondary-dim: #D91E75;
+  --accent-secondary-container: #5C0A30;
+  --accent-secondary-glow: rgba(247, 37, 133, 0.3);
+
+  /* ── Tertiary (Info / Shipping) ── */
+  --accent-tertiary: #4CC9F0;
+  --accent-tertiary-dim: #38AED3;
+  --accent-tertiary-container: #0A3D4F;
+  --accent-tertiary-glow: rgba(76, 201, 240, 0.25);
+
+  /* ── Success / Warning / Error ── */
+  --color-success: #2EC4B6;
+  --color-success-glow: rgba(46, 196, 182, 0.25);
+  --color-warning: #FFBE0B;
+  --color-warning-glow: rgba(255, 190, 11, 0.25);
+  --color-error: #FF6B6B;
+  --color-error-glow: rgba(255, 107, 107, 0.25);
+
+  /* ── Text Colors ── */
+  --text-primary: #E6EDF3;
+  --text-secondary: #9CA3AF;
+  --text-tertiary: #6B7280;
+  --text-inverse: #0D1117;
+  --text-on-accent: #FFFFFF;
+
+  /* ── Emboss / Skeuomorphic ── */
+  --emboss-highlight: rgba(255, 255, 255, 0.15);
+  --emboss-shadow: rgba(0, 0, 0, 0.35);
+
+  /* ── Spacing Scale ── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* ── Border Radius ── */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* ── Transitions ── */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+
+  /* ── Z-Index Scale ── */
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal-backdrop: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* ── Container Widths ── */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1440px;
+}
+
+/* ── Glass Card Base ── */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  transition: all var(--duration-normal) var(--ease-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--emboss-highlight), transparent);
+  pointer-events: none;
+}
+
+.glass-card:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 48px var(--accent-glow-subtle);
+}
+
+/* ── Glass Panel (no hover) ── */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  position: relative;
+}
+
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--emboss-highlight), transparent);
+  pointer-events: none;
+}
+
+/* ── Glass Button Variants ── */
+.glass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius-md);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: all var(--duration-normal) var(--ease-smooth);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.glass-btn-primary {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  border-top: 1px solid var(--emboss-highlight);
+  border-bottom: 1px solid var(--emboss-shadow);
+  box-shadow: 0 4px 24px var(--accent-glow);
+}
+
+.glass-btn-primary:hover {
+  background: var(--accent-primary-light);
+  box-shadow: 0 8px 32px var(--accent-glow-strong);
+  transform: translateY(-1px);
+}
+
+.glass-btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 12px var(--accent-glow);
+}
+
+.glass-btn-secondary {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-btn-secondary:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+}
+
+.glass-btn-ghost {
+  background: transparent;
+  color: var(--accent-primary);
+}
+
+.glass-btn-ghost:hover {
+  background: var(--glass-bg);
+}
+
+.glass-btn-danger {
+  background: var(--color-error);
+  color: var(--text-on-accent);
+  box-shadow: 0 4px 24px var(--color-error-glow);
+}
+
+.glass-btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+}
+
+.glass-btn-lg {
+  padding: 1rem 2.5rem;
+  font-size: 1rem;
+  border-radius: var(--radius-lg);
+}
+
+.glass-btn-icon {
+  padding: 0.625rem;
+  border-radius: var(--radius-md);
+  aspect-ratio: 1;
+}
+
+/* ── Glass Input ── */
+.glass-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9375rem;
+  outline: none;
+  transition: all var(--duration-normal) var(--ease-smooth);
+}
+
+.glass-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.glass-input:focus {
+  border-color: var(--glass-border-focus);
+  box-shadow: 0 0 0 3px var(--accent-glow-subtle), 0 0 20px var(--accent-glow-subtle);
+}
+
+.glass-input:hover:not(:focus) {
+  border-color: var(--glass-border-hover);
+}
+
+/* ── Glass Select ── */
+.glass-select {
+  appearance: none;
+  width: 100%;
+  padding: 0.875rem 2.5rem 0.875rem 1rem;
+  background: var(--glass-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239CA3AF' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 1rem center;
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9375rem;
+  outline: none;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-smooth);
+}
+
+.glass-select:focus {
+  border-color: var(--glass-border-focus);
+  box-shadow: 0 0 0 3px var(--accent-glow-subtle);
+}
+
+/* ── Glass Badge ── */
+.glass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.glass-badge-primary {
+  background: var(--accent-primary-container);
+  color: var(--accent-primary-light);
+}
+
+.glass-badge-sale {
+  background: linear-gradient(135deg, var(--accent-secondary), var(--accent-secondary-dim));
+  color: var(--text-on-accent);
+  box-shadow: 0 2px 12px var(--accent-secondary-glow);
+}
+
+.glass-badge-info {
+  background: var(--accent-tertiary-container);
+  color: var(--accent-tertiary);
+}
+
+.glass-badge-success {
+  background: rgba(46, 196, 182, 0.15);
+  color: var(--color-success);
+}
+
+.glass-badge-warning {
+  background: rgba(255, 190, 11, 0.15);
+  color: var(--color-warning);
+}
+
+.glass-badge-error {
+  background: rgba(255, 107, 107, 0.15);
+  color: var(--color-error);
+}
+
+/* ── Glass Modal Overlay ── */
+.glass-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal-backdrop);
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--duration-normal) var(--ease-smooth);
+}
+
+.glass-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.glass-modal {
+  background: var(--surface-container);
+  backdrop-filter: blur(var(--glass-blur-heavy));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  max-width: 540px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  z-index: var(--z-modal);
+  transform: scale(0.95) translateY(10px);
+  transition: transform var(--duration-normal) var(--ease-bounce);
+  position: relative;
+}
+
+.glass-modal-overlay.active .glass-modal {
+  transform: scale(1) translateY(0);
+}
+
+/* ── Utility: Glow Effects ── */
+.glow-primary { box-shadow: 0 0 30px var(--accent-glow-subtle); }
+.glow-secondary { box-shadow: 0 0 30px var(--accent-secondary-glow); }
+.glow-tertiary { box-shadow: 0 0 30px var(--accent-tertiary-glow); }
+
+/* ── Utility: Glass Divider ── */
+.glass-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+  border: none;
+  margin: var(--space-6) 0;
+}
